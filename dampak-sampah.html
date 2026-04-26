@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>EcoLearn - Dampak Sampah</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #e8f5e9;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-container {
+            background-color: #2e7d32;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            border-radius: 0 0 24px 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-wrap {
+            padding: 24px 28px;
+            flex: 1;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 16px 28px;
+            background-color: #1b5e20;
+            border-bottom: 2px solid #a5d6a7;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background-color: #c8e6c9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #1b5e20;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo-area h1 {
+            font-size: 1.8rem;
+            color: white;
+            font-weight: 600;
+            text-shadow: 1px 1px 0 #1b5e20;
+        }
+
+        /* dropdown titik tiga */
+        .menu-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .three-dots {
+            background: white;
+            border: none;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 40px;
+            line-height: 1;
+            color: #2e7d32;
+            transition: 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .three-dots:hover {
+            background-color: #e0f2e9;
+            transform: scale(1.02);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: white;
+            min-width: 200px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            z-index: 10;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: #1b5e20;
+            font-weight: 500;
+            transition: 0.2s;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #c8e6c9;
+            color: #0a3b0e;
+        }
+
+        .show {
+            display: block;
+        }
+
+        /* area konten utama: informasi + gambar grafis */
+        .info-section {
+            background-color: #e9f5e9;
+            border-radius: 32px;
+            padding: 28px 28px;
+            margin-bottom: 32px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+        }
+
+        .info-section h2 {
+            color: #1b5e20;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-left: 6px solid #4fc3f7;
+            padding-left: 16px;
+        }
+
+        .content-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .text-info {
+            flex: 2;
+            min-width: 250px;
+        }
+
+        .text-info p {
+            color: #1f3b1a;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        .dampak-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin: 16px 0;
+        }
+
+        .dampak-card {
+            background: white;
+            border-radius: 20px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+        }
+
+        .dampak-card:hover {
+            transform: translateX(5px);
+            background-color: #f1f8e9;
+        }
+
+        .dampak-icon {
+            font-size: 32px;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .dampak-card h4 {
+            color: #c62828;
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+        }
+
+        .dampak-card p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #2c3e2b;
+            line-height: 1.5;
+        }
+
+        .image-graphic {
+            flex: 1;
+            min-width: 220px;
+            text-align: center;
+            background: #c8e6c9;
+            border-radius: 48px;
+            padding: 20px 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .image-graphic .graphic-icon {
+            font-size: 100px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .image-graphic p {
+            font-weight: bold;
+            color: #1b5e20;
+            background: white;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 40px;
+        }
+
+        /* grup tombol Lanjut & Kembali */
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin: 20px 0 10px;
+        }
+
+        .btn-lanjut, .btn-kembali {
+            background-color: #4fc3f7;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-lanjut {
+            background-color: #4fc3f7;
+            color: #01579b;
+        }
+
+        .btn-kembali {
+            background-color: #4fc3f7;
+            color: #01579b;
+        }
+
+        .btn-lanjut:hover, .btn-kembali:hover {
+            background-color: #29b6f6;
+            transform: scale(1.02);
+            color: #003d66;
+        }
+
+        footer {
+            background-color: #1b5e20;
+            color: #c8e6c9;
+            text-align: center;
+            padding: 16px 20px;
+            font-size: 0.85rem;
+            border-top: 1px solid #66bb6a;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 700px) {
+            .content-wrap {
+                padding: 16px;
+            }
+            header {
+                padding: 12px 20px;
+            }
+            .logo-area h1 {
+                font-size: 1.3rem;
+            }
+            .info-section h2 {
+                font-size: 1.4rem;
+            }
+            .graphic-icon {
+                font-size: 70px;
+            }
+            .button-group {
+                gap: 16px;
+            }
+            .btn-lanjut, .btn-kembali {
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="main-container">
+    <header>
+        <div class="logo-area">
+            <div class="logo-icon">🌿</div>
+            <h1>EcoLearn</h1>
+        </div>
+        <div class="menu-dropdown">
+            <button class="three-dots" id="menuBtn">⋮</button>
+            <div class="dropdown-content" id="myDropdown">
+                <a href="index.html">🏠 Beranda</a>
+                <a href="jenis-tempat-sampah.html">🗑️ Jenis Tempat Sampah</a>
+                <a href="dampak-sampah.html">⚠️ Dampak Sampah</a>
+                <a href="cara-mengelola-sampah.html">♻️ Cara Mengelola Sampah</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="content-wrap">
+        <!-- informasi tentang dampak sampah + gambar grafis -->
+        <div class="info-section">
+            <h2>⚠️ Dampak Buruk Sampah bagi Lingkungan & Kesehatan</h2>
+            <div class="content-flex">
+                <div class="text-info">
+                    <p>Sampah yang tidak dikelola dengan baik dapat menimbulkan berbagai masalah serius, mulai dari pencemaran lingkungan hingga gangguan kesehatan. Berikut adalah beberapa dampak negatif yang perlu kita waspadai:</p>
+                    <div class="dampak-list">
+                        <!-- 1. Pencemaran Tanah -->
+                        <div class="dampak-card">
+                            <div class="dampak-icon">🌱⚠️</div>
+                            <div>
+                                <h4>Pencemaran Tanah Akibat Sampah</h4>
+                                <p>Sampah anorganik yang menumpuk dapat mencemari tanah secara signifikan. Zat-zat kimia berbahaya dari sampah akan meresap ke dalam tanah, mengurangi kesuburan dan mengkontaminasi air tanah. Akibatnya, tumbuhan kesulitan untuk tumbuh dengan baik di area yang tercemar. Lapisan tanah yang tercemar juga dapat membahayakan mikroorganisme penting di dalamnya.</p>
+                            </div>
+                        </div>
+                        <!-- 2. Dampak pada Air dan Ekosistem Perairan -->
+                        <div class="dampak-card">
+                            <div class="dampak-icon">🌊🐟</div>
+                            <div>
+                                <h4>Dampak Sampah pada Air dan Ekosistem Perairan</h4>
+                                <p>Pencemaran air menjadi salah satu dampak paling terlihat dari sampah yang tidak tertangani. Sampah sering kali menyumbat aliran sungai, menyebabkan genangan dan banjir di musim hujan. Di ekosistem perairan, sampah merusak habitat alami dan mencemari sumber air minum. Mikroplastik, pecahan kecil dari plastik, telah mencemari lautan secara luas dan mengancam hewan laut yang seringkali salah mengira plastik sebagai makanan. Konsumsi mikroplastik dapat menyebabkan gangguan pencernaan dan kematian pada biota laut.</p>
+                            </div>
+                        </div>
+                        <!-- 3. Kontribusi terhadap Pencemaran Udara -->
+                        <div class="dampak-card">
+                            <div class="dampak-icon">💨🏭</div>
+                            <div>
+                                <h4>Kontribusi Sampah terhadap Pencemaran Udara</h4>
+                                <p>Pembakaran sampah terbuka, praktik yang masih sering ditemukan, menghasilkan dioksin dan berbagai gas berbahaya lainnya. Asap pembakaran ini dapat mengganggu kualitas udara dan memicu masalah pernapasan pada manusia. Selain itu, sampah organik yang membusuk di tempat pembuangan akhir (TPA) melepaskan gas metana. Gas metana adalah gas rumah kaca yang jauh lebih kuat dari karbon dioksida dan berkontribusi besar terhadap pemanasan global serta perubahan iklim.</p>
+                            </div>
+                        </div>
+                        <!-- 4. Risiko Kesehatan -->
+                        <div class="dampak-card">
+                            <div class="dampak-icon">🦠🏥</div>
+                            <div>
+                                <h4>Risiko Kesehatan Akibat Sampah</h4>
+                                <p>Tumpukan sampah menjadi sarang ideal bagi bakteri, virus, dan vektor penyakit seperti tikus serta serangga. Kondisi ini dapat menyebabkan wabah penyakit seperti diare, tifus, dan infeksi kulit. Paparan jangka panjang terhadap zat kimia dari sampah plastik, seperti fitalat atau bisfenol A (BPA), berpotensi menyebabkan masalah kesehatan serius. Hal ini meliputi peningkatan risiko kanker, kerusakan organ internal, dan gangguan pertumbuhan pada anak-anak.</p>
+                            </div>
+                        </div>
+                        <!-- 5. Pemicu Bencana dan Kerugian Estetika -->
+                        <div class="dampak-card">
+                            <div class="dampak-icon">⚠️🏔️</div>
+                            <div>
+                                <h4>Pemicu Bencana dan Kerugian Estetika</h4>
+                                <p>Selain dampak harian, tumpukan sampah yang tidak stabil di TPA dapat memicu bencana alam. Contoh tragisnya adalah longsor sampah yang terjadi di TPA Leuwigajah pada tahun 2005, yang menyebabkan korban jiwa dan kerugian besar. Secara estetika, sampah yang berserakan merusak pemandangan dan mengurangi kenyamanan lingkungan, baik di perkotaan maupun pedesaan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="image-graphic">
+                    <span class="graphic-icon">🌍💔🗑️</span>
+                    <p>Dampak Sampah</p>
+                    <div style="margin-top: 16px; font-size: 0.8rem; background: #ffebee; border-radius: 20px; padding: 8px; color: #b71c1c;">
+                        ⚠️ Bumi dalam Bahaya
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2 tombol: Lanjut (ke cara mengelola sampah) dan Kembali (ke beranda) -->
+        <div class="button-group">
+            <a href="index.html" class="btn-kembali">🔙 Kembali</a>
+            <a href="cara-mengelola-sampah.html" class="btn-lanjut">Lanjut ➡️</a>
+        </div>
+    </div>
+
+    <footer>
+        🌟 Dibuat oleh kelompok four squad dari kelas X AKL SMKN 1 Terisi | Edukasi Lingkungan untuk Generasi Hijau 🌟
+    </footer>
+</div>
+
+<script>
+    const menuBtn = document.getElementById('menuBtn');
+    const dropdown = document.getElementById('myDropdown');
+
+    menuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dropdown.classList.toggle('show');
+    });
+
+    window.addEventListener('click', function(event) {
+        if (!menuBtn.contains(event.target)) {
+            if (dropdown.classList.contains('show')) {
+                dropdown.classList.remove('show');
+            }
+        }
+    });
+</script>
+</body>
+</html>
